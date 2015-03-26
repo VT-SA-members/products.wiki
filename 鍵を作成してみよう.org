@@ -16,6 +16,7 @@
 
 $ ssh-keygen
 
+#+BEGIN_QUOTE
 Generating public/private rsa key pair.
 
 Enter file in which to save the key (/home/{ユーザー名}/.ssh/id_rsa):   # 指定しないでEnter （ユーザーディレクトリ配下に作成されます）
@@ -35,7 +36,9 @@ The key fingerprint is:
 The key's randomart image is:
 
 {The key's randomart image}
+#+END_QUOTE
 
+　
 
 /# 公開鍵が生成されました/
 
@@ -65,13 +68,17 @@ $ ls -l ~/.ssh/id_rsa.pub
 
 ３. [Add an SSH key] ボタン押下
 
-　Title: *{名前（適当にわかりやすいの）}*
+#+BEGIN_QUOTE
+Title: *{名前（適当にわかりやすいの）}*
 
-　key: *{作成した公開鍵の内容を登録}*
+key: *{作成した公開鍵の内容を登録}*
+#+BEGIN_QUOTE
 
-/　# 作成した公開鍵をコピー/
+/# 作成した公開鍵をコピー/
 
-　$ cat ~/.ssh/id_rsa.pub
+$ cat ~/.ssh/id_rsa.pub
+#+END_QUOTE
+#+END_QUOTE
 
 ４. [Add key]  ボタン押下で登録
 
