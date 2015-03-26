@@ -1,0 +1,78 @@
+** !!GitHubにファイルを反映するには鍵の設定が必要になります!!
+
+と、いうわけで鍵を生成してみましょう。
+
+/※ ご存知の方はするーでお願いします。/
+
+/※ 補足等あれば、随時更新をお願いします。/
+
+　
+
+　
+
+*** ★ローカルでssh-keygenを実行して鍵を生成（パスフレーズも設定）★
+
+/# SSHで利用する認証用の鍵を生成するコマンドを実行/
+
+$ ssh-keygen
+
+Generating public/private rsa key pair.
+
+Enter file in which to save the key (/home/{ユーザー名}/.ssh/id_rsa):   # 指定しないでEnter （ユーザーディレクトリ配下に作成されます）
+
+Enter passphrase (empty for no passphrase): # パスワードを入力
+
+Enter same passphrase again: # パスワードを入力（確認用）
+
+Your identification has been saved in /home/{ユーザー名}/.ssh/id_rsa.
+
+Your public key has been saved in /home/{ユーザー名}/.ssh/id_rsa.pub.
+
+The key fingerprint is:
+
+{The key fingerprint }
+
+The key's randomart image is:
+
+{The key's randomart image}
+
+
+/# 公開鍵が生成されました/
+
+/# GitHub用に生成したい場合は、「Enter file in which to save the key」のところで指定してください/
+
+　
+
+　
+
+*** ★鍵ペア（公開・秘密）の確認★
+
+/# 以下のコマンドで生成されているか確認しよう/
+
+$ ls -l ~/.ssh/
+
+$ ls -l ~/.ssh/id_rsa.pub
+
+　
+
+　
+
+*** ★GitHubのページで公開鍵（~/.ssh/id_rsa.pub）の内容を貼り付けてSSH Keyを登録★
+
+１. GitHubへログイン
+
+２. settings -> SSH keys を開く
+
+３. [Add an SSH key] ボタン押下
+
+　Title: *{名前（適当にわかりやすいの）}*
+
+　key: *{作成した公開鍵の内容を登録}*
+
+/　# 作成した公開鍵をコピー/
+
+　$ cat ~/.ssh/id_rsa.pub
+
+４. [Add key]  ボタン押下で登録
+
+
