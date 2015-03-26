@@ -1,0 +1,110 @@
+*** ★git入れてみよう★
+
+/# 以下のコマンドを実行してgitをインストール/
+
+$ yum -y install git apt
+
+※CentOS6へインストールする場合
+
+　
+
+
+＜インストール方法＞
+
+[[http://git-scm.com/book/ja/v1/%E4%BD%BF%E3%81%84%E5%A7%8B%E3%82%81%E3%82%8B-Git%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB][http://git-scm.com/book/ja/v1/%E4%BD%BF%E3%81%84%E5%A7%8B%E3%82%81%E3%82%8B-Git%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB]]
+
+　
+
+　
+
+*** ★gitの設定をしてみよう★
+
+/# 基本設定/
+
+git config --global user.name {ユーザー名}
+
+git config --global user.email {メールアドレス}
+
+　
+
+/# その他の設定 ※必要に応じて追加してください/
+
+git config --global help.autocorrect 1
+
+git config --global color.ui true
+
+git config --global core.autoCRLF false
+
+　
+
+　
+
+*** ★gitflowを入れてみよう★
+
+
+
+/# 以下のコマンドを実行しgitflow-installer.shを取得/
+
+$ curl -OL https://raw.githubusercontent.com/nvie/gitflow/develop/contrib/gitflow-installer.sh=
+
+　
+
+/# gitflow-installer.sh修正/
+
+$ vi gitflow-installer.sh
+
+#+BEGIN_QUOTE
+if [ -z "$REPO_HOME" ] ; then
+
+    REPO_HOME="http://github.com/nvie/gitflow.git"
+
+　　　↓
+
+    REPO_HOME="https://github.com/nvie/gitflow.git"
+
+fi
+#+END_QUOTE
+
+　
+
+/# gitflow-installer.shの権限をついかしてインストールを実行/
+
+$ chmod +x gitflow-installer.sh
+
+$ sudo ./gitflow-installer.sh
+
+　
+
+/# インストールできたか確認してみよう/
+
+$ git flow
+#+BEGIN_QUOTE
+usage: git flow <subcommand>
+
+　
+
+Available subcommands are:
+
+   init      Initialize a new git repo with support for the branching model.
+
+   feature   Manage your feature branches.
+
+   release   Manage your release branches.
+
+   hotfix    Manage your hotfix branches.
+
+   support   Manage your support branches.
+
+   version   Shows version information.
+
+　
+
+Try 'git flow <subcommand> help' for details.
+#+END_QUOTE
+
+　
+
+　
+
+
+
